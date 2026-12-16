@@ -16,4 +16,6 @@ This endpoint is loopback-only and has no built-in authentication. Other local p
 
 Tunnel access, custom plugins, and use from a personal Dot depend on your account and workspace. A successful text test does not show that the same tool is available during a Dot call. Test that separately where supported. The [Dot computer connection](https://learn.chatgpt.com/docs/dots/computers-and-apps) is a separate feature and does not install DotDive or stream a Mac screen to this starter.
 
-If an authenticated connection is unavailable, keep the example local. To disconnect, stop the starter with Ctrl+C and disable the plugin and tunnel connection if you added them. The demo never needs Accessibility permission or access to a real account.
+A tunnel and ChatGPT's authentication setting do not add authentication to the starter. The server or a trusted gateway must reject unauthorized requests and enforce the intended token audience. If you have not verified that layer, keep the example local.
+
+If you installed an earlier revision, reinstall the pinned dependency from `mcp-starter/requirements.txt` and restart the starter to apply its request-size limit. To disconnect, stop the starter with Ctrl+C and disable the plugin and tunnel connection if you added them. The demo never needs Accessibility permission or access to a real account.

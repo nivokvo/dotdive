@@ -1,9 +1,10 @@
 """Check both synthetic tools on the running loopback starter."""
 import json
 import re
-from urllib.request import Request, urlopen
+from urllib.request import ProxyHandler, Request, build_opener
 
 URL = "http://127.0.0.1:48665/mcp"
+OPENER = build_opener(ProxyHandler({}))
 HEADERS = {"Accept": "application/json, text/event-stream", "Content-Type": "application/json"}
 
 
@@ -12,7 +13,7 @@ def rpc(method, params, request_id):
     if request_id is not None:
         message["id"] = request_id
     request = Request(URL, data=json.dumps(message).encode(), headers=HEADERS)
-    with urlopen(request, timeout=3) as reply:
+    with OPENER.open(request, timeout=3) as reply:
         body = reply.read()
         return json.loads(body) if body else None
 
