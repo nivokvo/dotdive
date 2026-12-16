@@ -20,6 +20,8 @@ The Python example models what happens when two workers try to claim one action,
 
 [The advisory example](example/advisory_lane.py) shows a second pattern. An exact fixture command skips the model. An ambiguous fixture command can ask an opt-in, in-process callback to choose a clarifying question, but that callback cannot select a target or authorize an action. The example uses no provider, API key, app, or network. Run its tests with `python3 -m unittest discover -s example -p test_advisory_lane.py` (Python 3.9 or later). It is not connected to the public MCP starter or to a Dot call. Callbacks in this example are trusted fixtures, not a sandbox for third-party code. The deadline is cooperative: it is not a network watchdog. Design inspiration: [Freefall's decision layer](https://github.com/walidboulanouar/freefall#how-it-works) ([MIT](https://github.com/walidboulanouar/freefall/blob/main/LICENSE)); this implementation is independently written.
 
+Run an exact synthetic draft through one local invocation and then three separately. Use `python3 example/batch_draft.py` and see [how to reproduce the comparison](docs/local-batch-benchmark.md). It neither opens apps nor measures calls.
+
 On macOS, with Swift command-line tools and Python 3 installed:
 
 ```sh
@@ -41,7 +43,7 @@ python mcp-starter/server.py
 
 The starter listens at `http://127.0.0.1:48665/mcp`. Its read-only tools check the connection, generate a throwaway number, or read the displayed states of the synthetic fixtures `a` and `b` in one call. The batch accepts only exact, distinct fixture aliases; it does not search for a similar target. These tools do not open apps, read personal files, or run shell commands.
 
-[Connect the starter to ChatGPT or an MCP client](docs/connect-mcp.md).
+[Test the starter with a local MCP client](docs/connect-mcp.md).
 
 ## What happened on a real Mac
 

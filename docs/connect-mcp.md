@@ -1,6 +1,6 @@
 # Connect the DotDive MCP starter
 
-The starter is for checking the connection with synthetic data. Start it using the [local commands](../README.md#try-it-through-mcp), then choose the path your client supports.
+The starter is for checking the connection with synthetic data. Start it using the [local commands](../README.md#optional-try-it-through-mcp), then choose the path your client supports.
 
 ## Test locally first
 
