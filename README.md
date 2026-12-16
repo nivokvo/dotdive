@@ -45,6 +45,8 @@ The example is an in-memory claim broker: within one broker process, one worker 
 
 Issues and focused pull requests are welcome: especially deterministic race tests and adapters that can be demonstrated entirely with synthetic data. Please don't submit credentials, logs, or screenshots from a real environment. The full working setup remains private; a software license has not yet been selected for this repository.
 
+An optional [standalone Swift fixture](standalone-swift/README.md) can be built locally without NVKV. It exercises only its own controls.
+
 ## What remains experimental
 
 Unfamiliar apps and pages still take longer than prepared tasks. Continuous Mac video in the same phone call and a two-second verified spoken result have not been established. This is a case study, not a production release or a claim of parity with another product. Working configuration, credentials, personal content and private logs are not included.
