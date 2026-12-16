@@ -10,6 +10,7 @@ server = FastMCP(
     port=48665,
     stateless_http=True,
     json_response=True,
+    max_request_body_size=32 * 1024,
 )
 READ_ONLY = ToolAnnotations(readOnlyHint=True, openWorldHint=False)
 

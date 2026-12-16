@@ -43,12 +43,14 @@ The starter listens at `http://127.0.0.1:48665/mcp`. It exposes two read-only de
 
 ## What happened on a real Mac
 
+These experiments used a private integration that does not ship with this repository.
+
 | Task | Earlier call | Follow-up call |
 | --- | ---: | ---: |
 | Read a fresh test code | ~10 s to heard code | ~9 s to heard code |
 | Increment a test counter from 0 to 1 | 13.65 s to heard result | ~7 s to heard result |
 | Open a video and switch to fullscreen | — | ~41 s to visible fullscreen |
-| Play a browser game | — | ~18 s to a visible Play click; ~28 s to heard status. The site required verification and game start was not confirmed. |
+| Attempt to start a browser game | — | ~18 s to a visible Play click; ~28 s to heard status. The site required verification and game start was not confirmed. |
 
 These are participant stopwatch readings from individual runs, with different endpoints. They're useful for deciding what to measure next. They don't establish a general speedup or a two-second voice response.
 
