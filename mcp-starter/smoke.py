@@ -50,8 +50,11 @@ def check():
     HEADERS["MCP-Protocol-Version"] = initialized["result"]["protocolVersion"]
     rpc("notifications/initialized", {}, None)
     tools = rpc("tools/list", {}, 2)["result"]["tools"]
-    require({tool["name"] for tool in tools} == {"fixture_status", "fresh_test_code", "fixture_batch_status"}, "Unexpected tool list.")
+    require({tool["name"] for tool in tools} == {"fixture_status", "fresh_test_code", "fixture_batch_status", "dotdive_build_status"}, "Unexpected tool list.")
     require(all(tool["annotations"]["readOnlyHint"] is True for tool in tools), "Expected read-only tool annotations.")
+    build = next(tool for tool in tools if tool["name"] == "dotdive_build_status")
+    require(build["annotations"]["openWorldHint"] is True and build["annotations"]["destructiveHint"] is False
+            and not build["inputSchema"].get("properties"), "Unexpected build status tool contract.")
     status = value(rpc("tools/call", {"name": "fixture_status", "arguments": {}}, 3))
     number = value(rpc("tools/call", {"name": "fresh_test_code", "arguments": {}}, 4))
     require(status == {"status": "ready", "scope": "synthetic fixture"}, "Fixture status did not match.")
@@ -74,6 +77,13 @@ def check():
         raw = rpc("tools/call", {"name": "fixture_batch_status", "arguments": request}, idx)
         if canary in json.dumps(raw) or value(raw) != denied:
             raise RuntimeError("The starter echoed or accepted malformed fixture data.")
+    build_reply = value(rpc("tools/call", {"name": "dotdive_build_status", "arguments": {}}, 12))
+    # The server, not this client, decides whether public network is allowed: read its reply.
+    if build_reply.get("reason") == "public_network_not_enabled":
+        require(build_reply["state"] == "unknown", "An offline build status must be unknown.")
+    else:
+        require(build_reply.get("repo") == "nivokvo/dotdive" and build_reply.get("state") in {
+            "success", "failure", "in_progress", "cancelled", "not_run", "unknown"}, "Unexpected build status.")
     print("MCP initialize, tool list, fixture status, fresh code, and exact fixture batch passed.")
 
 
