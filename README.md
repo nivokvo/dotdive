@@ -18,6 +18,8 @@ python3 -m unittest discover -s example -v
 
 The Python example models what happens when two workers try to claim one action, or when an action might have happened but its receipt never arrives. It's in-memory and uses only the standard library.
 
+[The advisory example](example/advisory_lane.py) shows a second pattern. An exact fixture command skips the model. An ambiguous fixture command can ask an opt-in, in-process callback to choose a clarifying question, but that callback cannot select a target or authorize an action. The example uses no provider, API key, app, or network. Run its tests with `python3 -m unittest discover -s example -p test_advisory_lane.py` (Python 3.9 or later). It is not connected to the public MCP starter or to a Dot call. Callbacks in this example are trusted fixtures, not a sandbox for third-party code. The deadline is cooperative: it is not a network watchdog. Design inspiration: [Freefall's decision layer](https://github.com/walidboulanouar/freefall#how-it-works) ([MIT](https://github.com/walidboulanouar/freefall/blob/main/LICENSE)); this implementation is independently written.
+
 On macOS, with Swift command-line tools and Python 3 installed:
 
 ```sh
