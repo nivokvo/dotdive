@@ -1,52 +1,59 @@
-# Verified Action Bridge
+![A white dot falls toward a blue ring on a navy background.](assets/dotdive-cover.jpg)
 
-**A runnable, standalone Python example of a guarded action handoff. No NVKV installation, Mac, account, or network access required.**
+# DotDive
 
-I built this prototype to find out how far a phone conversation can drive my Mac. The hard part was not clicking a button. It was knowing that the right button was clicked and that the requested change actually happened.
+**A Skydive-inspired Mac control experiment for your Dot.**
 
-```mermaid
-flowchart LR
-    A[Voice request] --> B[Resolve the intended target]
-    B --> C[Run a scoped read or action on the Mac]
-    C --> D[Verify the outcome on the same target]
-    D --> E[Report confirmed, blocked, or unknown]
+I wanted to ask my Dot to do one thing on my Mac and know whether it happened. DotDive explores the steps in between: find the right control, try once, and check what changed before saying “done.”
+
+You can run the local examples or connect a small MCP demo today. The full Mac control and voice integration used in the experiments is not included. NVKV is not required for any example in this repository.
+
+## Run it locally
+
+```sh
+git clone https://github.com/nivokvo/dotdive.git
+cd dotdive
+python3 -m unittest discover -s example -v
 ```
 
-The prototype distinguishes an action attempt, an observed effect, and a result the person actually heard. It does not automatically retry an action when the outcome is uncertain. We tested a bounded same-step response path separately in the development environment; that is not a guarantee about the live voice channel.
+The Python example models what happens when two workers try to claim one action, or when an action might have happened but its receipt never arrives. It's in-memory and uses only the standard library.
 
-## Live observations
+On macOS, with Swift command-line tools and Python 3 installed:
+
+```sh
+(cd standalone-swift && sh ./check.sh)
+```
+
+The [Swift examples](standalone-swift/README.md) include a JSON command-line fixture and a small AppKit check against its own controls. Neither needs Accessibility access.
+
+## Optional: try it through MCP
+
+Start at the repository root with Python 3.10 or later:
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r mcp-starter/requirements.txt
+python mcp-starter/server.py
+```
+
+The starter listens at `http://127.0.0.1:48665/mcp`. It exposes two read-only demo tools: `fixture_status` checks the connection; `fresh_test_code` generates a throwaway number. It does not open apps, read personal files, or run shell commands.
+
+[Connect the starter to ChatGPT or an MCP client](docs/connect-mcp.md).
+
+## What happened on a real Mac
 
 | Task | Earlier call | Follow-up call |
 | --- | ---: | ---: |
 | Read a fresh test code | ~10 s to heard code | ~9 s to heard code |
 | Increment a test counter from 0 to 1 | 13.65 s to heard result | ~7 s to heard result |
 | Open a video and switch to fullscreen | — | ~41 s to visible fullscreen |
-| Play a browser game | — | ~18 s to visible Play click; ~28 s to heard status. The site required verification; game start was not confirmed. |
+| Play a browser game | — | ~18 s to a visible Play click; ~28 s to heard status. The site required verification and game start was not confirmed. |
 
-These are participant stopwatch readings from individual runs, not a controlled benchmark. The earlier and follow-up attempts were in separate calls. The table deliberately distinguishes visible effects from heard results. The difference between the Play click and the spoken status does not isolate page verification, assistant processing, or audio delivery.
+These are participant stopwatch readings from individual runs, with different endpoints. They're useful for deciding what to measure next. They don't establish a general speedup or a two-second voice response.
 
-## What the prototype showed
+## Contributing
 
-- A phone voice request reached the Mac and returned an independently checked result in the same conversation.
-- A successful click is not the same as a successful task: when a browser requested verification, the result was reported as blocked rather than complete.
-- Preparing a fixed result in the same execution step avoided an extra handoff in controlled fixture tests. No equivalent voice latency gain is claimed.
+Issues and focused pull requests are welcome. Start in `example/` for the action protocol, or `standalone-swift/` for the Mac fixtures. Good places to start: fixture adapters, tests that catch repeated actions after a timeout, or clearer ways to tell a click from a verified outcome. Use synthetic data in examples and bug reports.
 
-I set the requirements, drove the live tests and timed the outcomes. AI assistants helped develop prototypes, review the workflow, and write fixture tests. The live demonstrations were not independently replicated benchmarks.
-
-## Run the standalone example
-
-Requires Python 3.9 or later and uses only the standard library.
-
-```sh
-python3 -m unittest discover -s example -v
-```
-
-The example is an in-memory claim broker: within one broker process, one worker can claim each submitted job, and an expired or uncertain claim is not reissued. A worker's answer is not independent proof of an external effect. This sample provides no restart durability, desktop driver, voice integration, or external connector.
-
-Issues and focused pull requests are welcome: especially deterministic race tests and adapters that can be demonstrated entirely with synthetic data. Please don't submit credentials, logs, or screenshots from a real environment. The full working setup remains private; a software license has not yet been selected for this repository.
-
-An optional [standalone Swift fixture](standalone-swift/README.md) can be built locally without NVKV. It exercises only its own controls.
-
-## What remains experimental
-
-Unfamiliar apps and pages still take longer than prepared tasks. Continuous Mac video in the same phone call and a two-second verified spoken result have not been established. This is a case study, not a production release or a claim of parity with another product. Working configuration, credentials, personal content and private logs are not included.
+DotDive is an independent project. Skydive inspired the interaction; it is not part of this repository. DotDive does not currently stream a Mac screen into a Dot call.
