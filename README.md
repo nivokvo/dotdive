@@ -37,7 +37,7 @@ python -m pip install -r mcp-starter/requirements.txt
 python mcp-starter/server.py
 ```
 
-The starter listens at `http://127.0.0.1:48665/mcp`. It exposes two read-only demo tools: `fixture_status` checks the connection; `fresh_test_code` generates a throwaway number. It does not open apps, read personal files, or run shell commands.
+The starter listens at `http://127.0.0.1:48665/mcp`. Its read-only tools check the connection, generate a throwaway number, or read the displayed states of the synthetic fixtures `a` and `b` in one call. The batch accepts only exact, distinct fixture aliases; it does not search for a similar target. These tools do not open apps, read personal files, or run shell commands.
 
 [Connect the starter to ChatGPT or an MCP client](docs/connect-mcp.md).
 
